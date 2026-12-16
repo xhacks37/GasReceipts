@@ -1,0 +1,12 @@
+node_modules/
+.env
+key.json
+data/
+uploads/
+npm-cache/
+unsloth-tmp/
+server.log
+.ssh/
+.tmp_dedup/
+server_records.json
+sheet_backup_*.json

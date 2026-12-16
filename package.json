@@ -1,0 +1,16 @@
+{
+  "name": "sheetify-copy",
+  "version": "1.0.0",
+  "description": "AI gas receipt scanner: image -> structured JSON via local LLM -> CSV export with monthly totals",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "googleapis": "^190.0.0",
+    "multer": "^2.0.2"
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheetify Copy — Gas Receipt Scanner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>Sheetify Copy</h1>
+      <p>Gas receipt scanner · local LLM</p>
+    </div>
+  </div>
+  <a class="btn" href="/api/export.csv" download>Export CSV (monthly totals)</a>
+</header>
+
+<main>
+  <section class="card" id="scan">
+    <h2>Scan a gas receipt</h2>
+    <div class="tabs">
+      <button class="tab active" data-tab="image">Image upload</button>
+      <button class="tab" data-tab="text">Paste text</button>
+    </div>
+
+    <form id="imageForm" enctype="multipart/form-data">
+      <label id="dropzone" for="imageInput">
+        <span id="dropHint">
+          <strong>Drop a fuel receipt image here</strong>
+          <small>or click to choose a file</small>
+        </span>
+        <span id="fileInfo" class="file-info" hidden>
+          <strong id="fileName"></strong>
+          <small id="fileMeta"></small>
+        </span>
+        <input type="file" id="imageInput" accept="image/*" hidden>
+      </label>
+      <button type="button" id="removeFile" class="linkbtn" hidden>Remove selected file</button>
+      <img id="preview" alt="receipt preview" hidden>
+      <button type="submit" class="btn primary">Parse with local LLM</button>
+    </form>
+
+    <form id="textForm" hidden>
+      <textarea id="receiptText" placeholder="Paste gas receipt text here…"></textarea>
+      <button type="submit" class="btn primary">Parse with local LLM</button>
+    </form>
+
+    <div id="status" class="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="records">
+    <h2>Records <span id="count" class="pill">0</span></h2>
+    <div id="recordsWrap"></div>
+  </section>
+</main>
+
+<footer>
+  <span id="llmInfo"></span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
